@@ -1,4 +1,4 @@
-# Kestrel
+# AgentTrust-Gateway
 
 **A security control plane for AI agents.** Kestrel decides what every agent in a company may do, checks each tool call before it runs, finds risky agent setups in AWS, and blocks unsafe agent configs in CI.
 
