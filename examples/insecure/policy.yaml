@@ -1,0 +1,12 @@
+# A deliberately bad setup, used by the tests and CI to prove the scanner catches it.
+version: 1
+agents:
+  labs-notebook-agent:
+    tools:
+      "*": {}
+  growth-agent:
+    owner: marketing-eng
+    tools:
+      web.fetch: {}
+      db.query: {}
+      payments.refund: {}

@@ -1,0 +1,4 @@
+name: ops-agent
+model: mistral.mistral-large-2407-v1:0
+system_prompt: agents/prompts/ops-agent.md
+tools: [ec2.describe_instances, cloudwatch.get_metrics, ec2.stop_instances, iam.get_role, fs.read]

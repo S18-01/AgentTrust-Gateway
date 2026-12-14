@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kestrel · agent tool-call audit</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--card:#121a2f;--line:#24304d;--ink:#e6ecff;--dim:#8a97b8;--ok:#4ade80;--bad:#f87171;--wait:#fbbf24}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:22px 28px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+h1{margin:0;font-size:20px}h1 span{color:var(--dim);font-weight:500}
+main{padding:20px 28px}table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+td code{font-size:12px;color:var(--dim);word-break:break-all}.a{font-weight:700;font-size:12px;text-transform:uppercase}
+.allow{color:var(--ok)}.deny{color:var(--bad)}.require_approval,.approved,.rejected{color:var(--wait)}
+.tag{font-size:11px;padding:1px 6px;border:1px solid var(--line);border-radius:6px;color:var(--dim);margin-right:4px}
+#v{font-size:13px;color:var(--dim)}
+</style></head><body>
+<header><h1>Kestrel <span>· agent tool-call audit</span></h1><div id="v">checking audit chain…</div></header>
+<main>
+<p style="color:var(--dim)">Registered agents: {{ agents|join(', ') }}. Last 50 decisions, newest first. Arguments are shown redacted.</p>
+<table><thead><tr><th>Agent</th><th>Tool</th><th>Decision</th><th>Why</th><th>Arguments</th></tr></thead><tbody>
+{% for r in recs %}<tr><td>{{ r.agent }}</td><td><code>{{ r.tool }}</code></td>
+<td class="a {{ r.action }}">{{ r.action|replace('_',' ') }}</td>
+<td>{{ r.reason }}<br>{% if r.owasp %}<span class="tag">{{ r.owasp }}</span>{% endif %}{% if r.atlas %}<span class="tag">{{ r.atlas }}</span>{% endif %}<span class="tag">{{ r.rule }}</span></td>
+<td><code>{{ r.args_preview }}</code></td></tr>{% else %}<tr><td colspan="5">No decisions yet. Send a POST to /v1/tool-call.</td></tr>{% endfor %}
+</tbody></table></main>
+<script>fetch('/v1/audit/verify').then(r=>r.json()).then(j=>{const e=document.getElementById('v');e.textContent=(j.ok?'✓ ':'✗ ')+j.message;e.style.color=j.ok?'#4ade80':'#f87171'}).catch(()=>{})</script>
+</body></html>

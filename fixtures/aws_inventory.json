@@ -1,0 +1,46 @@
+{
+  "account": "123456789012",
+  "region": "us-east-1",
+  "note": "Synthetic inventory of a company running four AI agents. Keys below are AWS's documented example values, not real credentials.",
+  "workloads": [
+    {
+      "name": "support-bot", "kind": "lambda", "role": "support-bot-role",
+      "model_id": "anthropic.claude-3-5-haiku-20241022-v1:0", "guardrail_id": "gr-7x2k9", "invocation_logging": true,
+      "public_url": "https://abc123.lambda-url.us-east-1.on.aws/", "url_auth": "AWS_IAM",
+      "env": {"KB_INDEX": "nimbus-help", "API_TOKEN_SECRET_ARN": "arn:aws:secretsmanager:us-east-1:123456789012:secret:support-bot-token"}
+    },
+    {
+      "name": "finops-agent", "kind": "lambda", "role": "finops-agent-role",
+      "model_id": "meta.llama3-1-70b-instruct-v1:0", "guardrail_id": null, "invocation_logging": true,
+      "env": {"REPORT_BUCKET": "nimbus-reports"}
+    },
+    {
+      "name": "ops-agent", "kind": "ec2", "role": "ops-agent-role",
+      "model_id": "mistral.mistral-large-latest", "guardrail_id": "gr-ops01", "invocation_logging": false,
+      "imds_v2_required": false
+    },
+    {
+      "name": "labs-notebook-agent", "kind": "lambda", "role": "labs-notebook-role",
+      "model_id": "amazon.titan-text-premier-v1:0", "guardrail_id": null, "invocation_logging": false,
+      "public_url": "https://xyz789.lambda-url.us-east-1.on.aws/", "url_auth": "NONE",
+      "env": {"AWS_ACCESS_KEY_ID": "AKIAIOSFODNN7EXAMPLE", "DB_PASSWORD": "Summer2026!"}
+    }
+  ],
+  "roles": {
+    "support-bot-role": [
+      {"Effect": "Allow", "Action": ["bedrock:InvokeModel", "bedrock:ApplyGuardrail"], "Resource": "arn:aws:bedrock:us-east-1::foundation-model/anthropic.claude-3-5-haiku-20241022-v1:0"},
+      {"Effect": "Allow", "Action": "secretsmanager:GetSecretValue", "Resource": "arn:aws:secretsmanager:us-east-1:123456789012:secret:support-bot-token"}
+    ],
+    "finops-agent-role": [
+      {"Effect": "Allow", "Action": ["s3:*"], "Resource": "*"},
+      {"Effect": "Allow", "Action": ["athena:StartQueryExecution", "athena:GetQueryResults"], "Resource": "arn:aws:athena:us-east-1:123456789012:workgroup/finops"}
+    ],
+    "ops-agent-role": [
+      {"Effect": "Allow", "Action": ["ec2:Describe*", "ec2:StopInstances", "cloudwatch:GetMetricData"], "Resource": "*"},
+      {"Effect": "Allow", "Action": ["iam:PassRole", "iam:AttachRolePolicy"], "Resource": "*"}
+    ],
+    "labs-notebook-role": [
+      {"Effect": "Allow", "Action": "*", "Resource": "*"}
+    ]
+  }
+}

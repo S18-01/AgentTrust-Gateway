@@ -1,0 +1,4 @@
+name: finops-agent
+model: meta.llama3-1-70b-instruct-v1:0
+system_prompt: agents/prompts/finops-agent.md
+tools: [s3.get_object, sql.query, slack.post]

@@ -1,0 +1,4 @@
+name: growth-agent
+model: gpt-4o-latest
+system_prompt: agents/prompts/growth-agent.md
+tools: [web.fetch, db.query, payments.refund, crm.export]

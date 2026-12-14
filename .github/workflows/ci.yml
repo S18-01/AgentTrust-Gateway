@@ -1,0 +1,100 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 6 * * *"   # nightly live posture scan, if AWS is connected
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests (policy, gateway, audit, posture, CI scanner)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pytest
+      - run: pytest -q tests
+      - name: Assessment suite
+        run: python -m kestrel assess --markdown >> "$GITHUB_STEP_SUMMARY"
+
+  agent-config-scan:
+    name: Agent config scan (fails on high)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m kestrel ci-scan --sarif kestrel.sarif
+      - name: Prove the scanner catches a bad setup
+        run: |
+          if python -m kestrel --policy examples/insecure/policy.yaml ci-scan --root examples/insecure; then
+            echo "scanner missed the insecure example"; exit 1
+          fi
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always() && github.event_name != 'pull_request'
+        with:
+          sarif_file: kestrel.sarif
+
+  code-security:
+    name: Bandit + pip-audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt bandit pip-audit
+      - run: bandit -q -r kestrel -ll
+      - run: pip-audit -r requirements.txt
+
+  terraform:
+    name: Terraform validate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init -backend=false
+      - run: terraform validate
+
+  live-posture:
+    name: Live posture scan (nightly, read-only)
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check AWS is connected
+        id: aws
+        env:
+          ROLE: ${{ secrets.AWS_SCANNER_ROLE_ARN }}
+        run: echo "on=$([ -n "$ROLE" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - uses: aws-actions/configure-aws-credentials@v4
+        if: steps.aws.outputs.on == 'true'
+        with:
+          role-to-assume: ${{ secrets.AWS_SCANNER_ROLE_ARN }}
+          aws-region: us-east-1
+      - uses: actions/setup-python@v5
+        if: steps.aws.outputs.on == 'true'
+        with:
+          python-version: "3.12"
+      - if: steps.aws.outputs.on == 'true'
+        run: |
+          pip install -r requirements.txt boto3
+          python -m kestrel posture --live >> "$GITHUB_STEP_SUMMARY"

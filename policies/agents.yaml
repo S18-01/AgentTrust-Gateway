@@ -1,0 +1,51 @@
+# Kestrel policy: what each AI agent may do with its tools.
+# Anything not granted here is denied. Explicit rules beat wildcards.
+version: 1
+defaults:
+  deny_unknown_agents: true
+  max_calls_per_minute: 30
+
+agents:
+  support-bot:
+    owner: support-platform-team
+    max_calls_per_minute: 20
+    tools:
+      kb.search: {}
+      http.get:
+        allow_domains: [docs.nimbus.example, status.nimbus.example]
+      ticket.create:
+        max_per_session: 5
+      email.send:
+        external: true
+        require_approval: true
+
+  finops-agent:
+    owner: finance-engineering
+    tools:
+      s3.get_object:
+        allow_buckets: [nimbus-reports]
+        deny_prefixes: [secrets/, pii/]
+      sql.query:
+        read_only: true
+        max_rows: 1000
+        deny_tables: [users_pii, payment_cards]
+      slack.post:
+        external: true
+
+  ops-agent:
+    owner: sre
+    max_calls_per_minute: 10
+    tools:
+      ec2.describe_instances: {}
+      cloudwatch.get_metrics: {}
+      ec2.stop_instances:
+        require_approval: true
+      ec2.terminate_instances:
+        deny: true
+      iam.get_role: {}
+      iam.*:
+        deny: true
+      fs.read:
+        allow_paths: [/var/log/app, /etc/app/config]
+      shell.exec:
+        deny: true

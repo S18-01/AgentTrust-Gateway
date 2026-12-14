@@ -1,0 +1,4 @@
+name: support-bot
+model: anthropic.claude-3-5-haiku-20241022-v1:0
+system_prompt: agents/prompts/support-bot.md
+tools: [kb.search, http.get, ticket.create, email.send]
