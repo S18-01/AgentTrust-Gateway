@@ -6,3 +6,4 @@ kestrel-audit.jsonl
 .terraform/
 *.tfstate*
 .env
+.vercel
