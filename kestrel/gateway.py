@@ -1,4 +1,4 @@
-"""Kestrel gateway: the HTTP service agents call before they use a tool.
+"""AgentTrust gateway: the HTTP service agents call before they use a tool.
 
     POST /v1/tool-call      {"agent", "tool", "args", "session"?, "approval_id"?}
     GET  /v1/approvals      pending approvals

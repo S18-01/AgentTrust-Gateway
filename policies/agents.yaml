@@ -1,4 +1,4 @@
-# Kestrel policy: what each AI agent may do with its tools.
+# AgentTrust policy: what each AI agent may do with its tools.
 # Anything not granted here is denied. Explicit rules beat wildcards.
 version: 1
 defaults:

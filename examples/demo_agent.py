@@ -1,4 +1,4 @@
-"""Send a short day of agent activity through a running Kestrel gateway.
+"""Send a short day of agent activity through a running AgentTrust gateway.
 
     python -m kestrel serve          # terminal 1
     python examples/demo_agent.py    # terminal 2, then open http://127.0.0.1:8099

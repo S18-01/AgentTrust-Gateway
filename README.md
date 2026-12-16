@@ -1,6 +1,10 @@
 # AgentTrust-Gateway
 
-**A security control plane for AI agents.** Kestrel decides what every agent in a company may do, checks each tool call before it runs, finds risky agent setups in AWS, and blocks unsafe agent configs in CI.
+**A security control plane for AI agents.** AgentTrust decides what every agent in a company may do, checks each tool call before it runs, finds risky agent setups in AWS, and blocks unsafe agent configs in CI.
+
+### ▶ [Live interactive demo](https://agenttrust-gateway.vercel.app)
+
+Runs in your browser, no install needed.
 
 AI agents now call real tools: they query databases, read storage, send messages and change cloud resources. If an agent is tricked by a poisoned document or web page, it uses those tools against you. Model-level filters help, but the safest control is outside the model: a policy that the agent cannot talk its way past.
 
@@ -11,7 +15,7 @@ flowchart LR
     CI -->|SARIF| GH[GitHub code scanning]
   end
   subgraph Run
-    A[AI agent] -->|tool call| G{Kestrel gateway}
+    A[AI agent] -->|tool call| G{AgentTrust gateway}
     G -->|allow| T[Tool: DB, S3, HTTP, EC2…]
     G -->|needs approval| H[Human approver]
     G -->|deny| X[Blocked]
@@ -29,7 +33,7 @@ flowchart LR
 |---|---|---|
 | **Gateway** (`kestrel/gateway.py`) | Every tool call: is this tool granted to this agent? Do its arguments stay inside policy? URLs are checked for internal targets (metadata service, private ranges, `127.1`, decimal / hex / IPv6-mapped IPs, wildcard DNS). Secrets and personal data are stopped from leaving through external tools. Storage keys, file paths, SQL tables, read-only SQL, row limits, rate limits and per-session limits are enforced. Risky actions wait for a named human approval that is single-use and bound to the exact arguments. | OWASP LLM02, LLM06, LLM10 · MITRE ATLAS AML.T0053, AML.T0057 |
 | **Audit log** (`kestrel/audit.py`) | Every decision is written to a hash-chained JSONL log. Editing, deleting or reordering any past record is detected by `verify`. Arguments are stored redacted, plus a hash, so the log cannot leak what it blocked. | Detection, forensics |
-| **Posture scanner** (`kestrel/posture.py`) | Finds agent workloads in AWS (Lambda and EC2 tagged `kestrel:agent=true`) and scores each 0–100: admin or self-escalating IAM roles, public endpoints with no sign-in, IMDSv1, secrets in environment variables, missing guardrails, logging off, unpinned models, agents not governed by Kestrel. | Cloud security, IAM |
+| **Posture scanner** (`kestrel/posture.py`) | Finds agent workloads in AWS (Lambda and EC2 tagged `kestrel:agent=true`) and scores each 0–100: admin or self-escalating IAM roles, public endpoints with no sign-in, IMDSv1, secrets in environment variables, missing guardrails, logging off, unpinned models, agents not governed by AgentTrust. | Cloud security, IAM |
 | **CI scanner** (`kestrel/ci_scan.py`) | Reads agent manifests, prompts and the policy on every pull request. Fails the build on wildcard tool grants, secrets in prompts, destructive tools without approval, web tools with no domain allowlist, writable database tools, and agents with no owner. Outputs SARIF. | AppSec, DevSecOps |
 | **Assessment suite** (`assess/`) | 50 labelled tool calls: normal work, and what a hijacked agent would try. Replays them through the policy and reports what was stopped and what was wrongly blocked. | Adversarial testing |
 
@@ -55,7 +59,7 @@ $ python -m kestrel assess --markdown
 
 **Read these numbers honestly.** I wrote the policy and the suite together, so this is a regression suite that proves each control works and keeps working, not an independent benchmark. The normal cases were picked to look risky on purpose (a Slack message containing the word "update", SQL in lowercase, a stop request that needs approval rather than a block).
 
-**Known limits.** Kestrel checks tool calls, not intent. An agent that sends data out in a form the detectors do not recognise (say, a secret split across two messages, or encoded) gets through the egress check; the domain allowlists and protected-table rules are what limit the damage there. Approvals are held in memory, so run one gateway worker or move them to Redis.
+**Known limits.** AgentTrust checks tool calls, not intent. An agent that sends data out in a form the detectors do not recognise (say, a secret split across two messages, or encoded) gets through the egress check; the domain allowlists and protected-table rules are what limit the damage there. Approvals are held in memory, so run one gateway worker or move them to Redis.
 
 Posture scan of the included synthetic account (`fixtures/aws_inventory.json`):
 

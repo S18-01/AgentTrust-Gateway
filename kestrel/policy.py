@@ -1,4 +1,4 @@
-"""Kestrel policy engine.
+"""AgentTrust policy engine.
 
 Every tool call an AI agent wants to make is checked here before it runs.
 The engine answers one of three things:
@@ -229,7 +229,7 @@ class PolicyEngine:
         agent = self.agents.get(agent_name)
         if agent is None:
             if self.deny_unknown_agents:
-                return out("deny", "unknown_agent", f"agent '{agent_name}' is not registered with Kestrel", "high", "LLM06")
+                return out("deny", "unknown_agent", f"agent '{agent_name}' is not registered with AgentTrust", "high", "LLM06")
             return out("allow", "unknown_agent_allowed", "unregistered agent allowed by default policy", "medium")
 
         if not self._rate_ok(agent):

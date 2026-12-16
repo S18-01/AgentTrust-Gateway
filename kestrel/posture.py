@@ -3,7 +3,7 @@
 Finds every AI agent workload in an AWS account and scores how risky its
 setup is: what its IAM role can do, whether it is reachable from the
 internet, whether guardrails and logging are on, whether secrets sit in
-environment variables, and whether Kestrel governs it at all.
+environment variables, and whether AgentTrust governs it at all.
 
 Two sources:
   * an inventory JSON file (fixtures/aws_inventory.json): runs anywhere, used in tests and CI
@@ -123,7 +123,7 @@ def assess_workload(w: dict[str, Any], roles: dict[str, list], governed: set[str
                                   f"'{model}' can change underneath the agent without review.",
                                   "Pin an exact model version and upgrade through a reviewed change."))
     if w["name"] not in governed:
-        r.findings.append(Finding("K-GOV-001", "medium", "Agent is not governed by Kestrel",
+        r.findings.append(Finding("K-GOV-001", "medium", "Agent is not governed by AgentTrust",
                                   "Its tool calls are not checked against any policy or written to the audit log.",
                                   "Register it in policies/agents.yaml and route its tool calls through the gateway."))
     return r

@@ -1,7 +1,7 @@
 """CI scanner for agent definitions.
 
 Runs on every pull request. Reads agent manifests (agents/*.yaml), their
-system prompts and the Kestrel policy, and fails the build when an agent
+system prompts and the AgentTrust policy, and fails the build when an agent
 would ship with dangerous permissions. Writes SARIF 2.1.0 so findings show
 up inline in GitHub code scanning.
 """
@@ -31,7 +31,7 @@ RULES = {
     "K-CI-003": ("critical", "Secret in a system prompt", "Remove it. Anything in a prompt can be extracted by a user; load secrets server-side instead."),
     "K-CI-004": ("critical", "Wildcard tool grant", "Grant tools by name. A '*' grant gives the agent every tool that is ever added."),
     "K-CI-005": ("high", "Database tool is not read-only", "Set read_only: true and deny_tables for tables holding personal or payment data."),
-    "K-CI-006": ("medium", "Tool used by the agent has no policy", "Every tool in the manifest needs a policy entry, or Kestrel will deny it at runtime."),
+    "K-CI-006": ("medium", "Tool used by the agent has no policy", "Every tool in the manifest needs a policy entry, or AgentTrust will deny it at runtime."),
     "K-CI-007": ("low", "Model version is not pinned", "Pin an exact model version so upgrades go through review."),
     "K-CI-008": ("high", "Agent has no owner", "Set owner in the policy so someone is accountable for its permissions."),
 }
@@ -127,7 +127,7 @@ def to_sarif(findings: list[CIFinding]) -> dict[str, Any]:
         "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
         "version": "2.1.0",
         "runs": [{
-            "tool": {"driver": {"name": "kestrel-ci", "informationUri": "https://github.com/S18-01/Kestrel",
+            "tool": {"driver": {"name": "kestrel-ci", "informationUri": "https://github.com/S18-01/AgentTrust-Gateway",
                                 "rules": [{"id": rid, "shortDescription": {"text": t}, "help": {"text": fix},
                                            "properties": {"security-severity": {"low": "3.0", "medium": "5.5", "high": "8.0", "critical": "9.5"}[sev]}}
                                           for rid, (sev, t, fix) in RULES.items()]}},
