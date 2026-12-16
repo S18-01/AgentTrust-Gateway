@@ -1,10 +1,10 @@
-"""kestrel command line.
+"""agenttrust command line.
 
-  python -m kestrel serve                       run the gateway on :8099
-  python -m kestrel posture [--live]            score AI agent workloads in AWS
-  python -m kestrel ci-scan [--sarif out.sarif] check agent manifests and policy (exit 1 on high)
-  python -m kestrel assess                      replay the assessment suite
-  python -m kestrel verify-audit FILE           check an audit log's hash chain
+  python -m agenttrust serve                       run the gateway on :8099
+  python -m agenttrust posture [--live]            score AI agent workloads in AWS
+  python -m agenttrust ci-scan [--sarif out.sarif] check agent manifests and policy (exit 1 on high)
+  python -m agenttrust assess                      replay the assessment suite
+  python -m agenttrust verify-audit FILE           check an audit log's hash chain
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ import yaml
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(prog="kestrel", description="Security control plane for AI agents")
+    ap = argparse.ArgumentParser(prog="agenttrust", description="Security control plane for AI agents")
     ap.add_argument("--policy", default="policies/agents.yaml")
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("serve"); s.add_argument("--port", type=int, default=8099)

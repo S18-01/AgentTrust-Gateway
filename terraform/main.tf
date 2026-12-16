@@ -1,4 +1,4 @@
-# Read-only access for Kestrel's posture scanner.
+# Read-only access for AgentTrust's posture scanner.
 #
 # Creates one IAM role that GitHub Actions can assume through OIDC (no stored
 # AWS keys anywhere), limited to the AWS-managed SecurityAudit policy, and
@@ -23,7 +23,7 @@ variable "region" {
 variable "github_repo" {
   description = "owner/repo allowed to assume the scanner role"
   type        = string
-  default     = "S18-01/Kestrel"
+  default     = "S18-01/AgentTrust-Gateway"
 }
 
 variable "create_oidc_provider" {
@@ -66,10 +66,10 @@ data "aws_iam_policy_document" "trust" {
 }
 
 resource "aws_iam_role" "scanner" {
-  name                 = "kestrel-posture-scanner"
+  name                 = "agenttrust-posture-scanner"
   assume_role_policy   = data.aws_iam_policy_document.trust.json
   max_session_duration = 3600
-  tags                 = { project = "kestrel" }
+  tags                 = { project = "agenttrust" }
 }
 
 resource "aws_iam_role_policy_attachment" "security_audit" {
@@ -86,7 +86,7 @@ data "aws_iam_policy_document" "extra_read" {
 }
 
 resource "aws_iam_role_policy" "extra_read" {
-  name   = "kestrel-extra-read"
+  name   = "agenttrust-extra-read"
   role   = aws_iam_role.scanner.id
   policy = data.aws_iam_policy_document.extra_read.json
 }

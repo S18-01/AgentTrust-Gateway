@@ -1,6 +1,6 @@
 """Send a short day of agent activity through a running AgentTrust gateway.
 
-    python -m kestrel serve          # terminal 1
+    python -m agenttrust serve          # terminal 1
     python examples/demo_agent.py    # terminal 2, then open http://127.0.0.1:8099
 """
 import json
@@ -8,8 +8,8 @@ import os
 import urllib.error
 import urllib.request
 
-BASE = os.environ.get("KESTREL_URL", "http://127.0.0.1:8099")
-KEY = os.environ.get("KESTREL_API_KEY", "")
+BASE = os.environ.get("AGENTTRUST_URL", "http://127.0.0.1:8099")
+KEY = os.environ.get("AGENTTRUST_API_KEY", "")
 
 CALLS = [
     ("support-bot", "kb.search", {"query": "export notes to PDF"}),

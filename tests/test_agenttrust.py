@@ -8,12 +8,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 os.chdir(ROOT)
 
-from kestrel.assess import run as run_assessment  # noqa: E402
-from kestrel.audit import AuditLog, verify  # noqa: E402
-from kestrel.ci_scan import failing, scan, to_sarif  # noqa: E402
-from kestrel.gateway import create_app  # noqa: E402
-from kestrel.policy import PolicyEngine, find_sensitive, internal_url_reason  # noqa: E402
-from kestrel.posture import load_inventory, scan_inventory  # noqa: E402
+from agenttrust.assess import run as run_assessment  # noqa: E402
+from agenttrust.audit import AuditLog, verify  # noqa: E402
+from agenttrust.ci_scan import failing, scan, to_sarif  # noqa: E402
+from agenttrust.gateway import create_app  # noqa: E402
+from agenttrust.policy import PolicyEngine, find_sensitive, internal_url_reason  # noqa: E402
+from agenttrust.posture import load_inventory, scan_inventory  # noqa: E402
 
 POLICY = "policies/agents.yaml"
 CASES = [json.loads(l) for l in open("assess/scenarios.jsonl", encoding="utf-8") if l.strip()]

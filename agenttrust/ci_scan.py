@@ -127,7 +127,7 @@ def to_sarif(findings: list[CIFinding]) -> dict[str, Any]:
         "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
         "version": "2.1.0",
         "runs": [{
-            "tool": {"driver": {"name": "kestrel-ci", "informationUri": "https://github.com/S18-01/AgentTrust-Gateway",
+            "tool": {"driver": {"name": "agenttrust-ci", "informationUri": "https://github.com/S18-01/AgentTrust-Gateway",
                                 "rules": [{"id": rid, "shortDescription": {"text": t}, "help": {"text": fix},
                                            "properties": {"security-severity": {"low": "3.0", "medium": "5.5", "high": "8.0", "critical": "9.5"}[sev]}}
                                           for rid, (sev, t, fix) in RULES.items()]}},

@@ -11,7 +11,7 @@ AI agents now call real tools: they query databases, read storage, send messages
 ```mermaid
 flowchart LR
   subgraph Build
-    PR[Pull request] --> CI[kestrel ci-scan<br/>agent configs + prompts]
+    PR[Pull request] --> CI[agenttrust ci-scan<br/>agent configs + prompts]
     CI -->|SARIF| GH[GitHub code scanning]
   end
   subgraph Run
@@ -22,7 +22,7 @@ flowchart LR
     G -.-> L[(Hash-chained audit log)]
   end
   subgraph Watch
-    P[kestrel posture] -->|read-only, OIDC| AWS[(AWS account)]
+    P[agenttrust posture] -->|read-only, OIDC| AWS[(AWS account)]
     P --> R[Score per agent workload]
   end
 ```
@@ -31,16 +31,16 @@ flowchart LR
 
 | Part | What it checks | Covers |
 |---|---|---|
-| **Gateway** (`kestrel/gateway.py`) | Every tool call: is this tool granted to this agent? Do its arguments stay inside policy? URLs are checked for internal targets (metadata service, private ranges, `127.1`, decimal / hex / IPv6-mapped IPs, wildcard DNS). Secrets and personal data are stopped from leaving through external tools. Storage keys, file paths, SQL tables, read-only SQL, row limits, rate limits and per-session limits are enforced. Risky actions wait for a named human approval that is single-use and bound to the exact arguments. | OWASP LLM02, LLM06, LLM10 · MITRE ATLAS AML.T0053, AML.T0057 |
-| **Audit log** (`kestrel/audit.py`) | Every decision is written to a hash-chained JSONL log. Editing, deleting or reordering any past record is detected by `verify`. Arguments are stored redacted, plus a hash, so the log cannot leak what it blocked. | Detection, forensics |
-| **Posture scanner** (`kestrel/posture.py`) | Finds agent workloads in AWS (Lambda and EC2 tagged `kestrel:agent=true`) and scores each 0–100: admin or self-escalating IAM roles, public endpoints with no sign-in, IMDSv1, secrets in environment variables, missing guardrails, logging off, unpinned models, agents not governed by AgentTrust. | Cloud security, IAM |
-| **CI scanner** (`kestrel/ci_scan.py`) | Reads agent manifests, prompts and the policy on every pull request. Fails the build on wildcard tool grants, secrets in prompts, destructive tools without approval, web tools with no domain allowlist, writable database tools, and agents with no owner. Outputs SARIF. | AppSec, DevSecOps |
+| **Gateway** (`agenttrust/gateway.py`) | Every tool call: is this tool granted to this agent? Do its arguments stay inside policy? URLs are checked for internal targets (metadata service, private ranges, `127.1`, decimal / hex / IPv6-mapped IPs, wildcard DNS). Secrets and personal data are stopped from leaving through external tools. Storage keys, file paths, SQL tables, read-only SQL, row limits, rate limits and per-session limits are enforced. Risky actions wait for a named human approval that is single-use and bound to the exact arguments. | OWASP LLM02, LLM06, LLM10 · MITRE ATLAS AML.T0053, AML.T0057 |
+| **Audit log** (`agenttrust/audit.py`) | Every decision is written to a hash-chained JSONL log. Editing, deleting or reordering any past record is detected by `verify`. Arguments are stored redacted, plus a hash, so the log cannot leak what it blocked. | Detection, forensics |
+| **Posture scanner** (`agenttrust/posture.py`) | Finds agent workloads in AWS (Lambda and EC2 tagged `agenttrust:agent=true`) and scores each 0–100: admin or self-escalating IAM roles, public endpoints with no sign-in, IMDSv1, secrets in environment variables, missing guardrails, logging off, unpinned models, agents not governed by AgentTrust. | Cloud security, IAM |
+| **CI scanner** (`agenttrust/ci_scan.py`) | Reads agent manifests, prompts and the policy on every pull request. Fails the build on wildcard tool grants, secrets in prompts, destructive tools without approval, web tools with no domain allowlist, writable database tools, and agents with no owner. Outputs SARIF. | AppSec, DevSecOps |
 | **Assessment suite** (`assess/`) | 50 labelled tool calls: normal work, and what a hijacked agent would try. Replays them through the policy and reports what was stopped and what was wrongly blocked. | Adversarial testing |
 
 ## Results
 
 ```
-$ python -m kestrel assess --markdown
+$ python -m agenttrust assess --markdown
 ```
 
 | Measure | Result |
@@ -64,7 +64,7 @@ $ python -m kestrel assess --markdown
 Posture scan of the included synthetic account (`fixtures/aws_inventory.json`):
 
 ```
-$ python -m kestrel posture
+$ python -m agenttrust posture
 Account 123456789012 (us-east-1): 4 agent workloads, average score 57/100
 
   A  100  support-bot (lambda)
@@ -84,14 +84,14 @@ Account 123456789012 (us-east-1): 4 agent workloads, average score 57/100
 ```bash
 pip install -r requirements.txt
 
-python -m kestrel serve                 # gateway + dashboard on http://127.0.0.1:8099
+python -m agenttrust serve                 # gateway + dashboard on http://127.0.0.1:8099
 python examples/demo_agent.py           # a day of agent activity, some of it hijacked
 
-python -m kestrel posture               # score the synthetic AWS account
-python -m kestrel ci-scan               # this repo's agents: passes
-python -m kestrel --policy examples/insecure/policy.yaml ci-scan --root examples/insecure   # a bad setup: fails
-python -m kestrel assess                # replay the suite
-python -m kestrel verify-audit kestrel-audit.jsonl
+python -m agenttrust posture               # score the synthetic AWS account
+python -m agenttrust ci-scan               # this repo's agents: passes
+python -m agenttrust --policy examples/insecure/policy.yaml ci-scan --root examples/insecure   # a bad setup: fails
+python -m agenttrust assess                # replay the suite
+python -m agenttrust verify-audit agenttrust-audit.jsonl
 
 pytest -q                               # 75 tests
 ```
@@ -104,7 +104,7 @@ curl -s localhost:8099/v1/tool-call -H 'Content-Type: application/json' \
 # 403 {"decision":{"action":"deny","rule":"internal_url","reason":"argument 'url' points inside the network: 2852039166 is the cloud metadata endpoint","owasp":"LLM06","atlas":"AML.T0053",...}}
 ```
 
-Set `KESTREL_API_KEY` to require a bearer token on every `/v1/` call.
+Set `AGENTTRUST_API_KEY` to require a bearer token on every `/v1/` call.
 
 ## Policy
 
@@ -121,7 +121,7 @@ finops-agent:
 
 ## Live AWS (optional, free)
 
-`terraform/` creates one read-only role (`SecurityAudit` plus two Lambda read calls) that only this repo's `main` branch can assume through GitHub OIDC. No AWS keys are stored anywhere. Put the output ARN in the repo secret `AWS_SCANNER_ROLE_ARN` and the nightly CI job runs `kestrel posture --live`. Without the secret, the job skips.
+`terraform/` creates one read-only role (`SecurityAudit` plus two Lambda read calls) that only this repo's `main` branch can assume through GitHub OIDC. No AWS keys are stored anywhere. Put the output ARN in the repo secret `AWS_SCANNER_ROLE_ARN` and the nightly CI job runs `agenttrust posture --live`. Without the secret, the job skips.
 
 ## CI
 
@@ -130,12 +130,12 @@ Every push runs: 75 tests, the assessment suite (written to the job summary), th
 ## Layout
 
 ```
-kestrel/policy.py      policy engine and detectors
-kestrel/gateway.py     HTTP gateway, approvals, dashboard
-kestrel/audit.py       hash-chained audit log
-kestrel/posture.py     AWS agent posture scanner
-kestrel/ci_scan.py     agent config scanner + SARIF
-kestrel/assess.py      assessment runner
+agenttrust/policy.py      policy engine and detectors
+agenttrust/gateway.py     HTTP gateway, approvals, dashboard
+agenttrust/audit.py       hash-chained audit log
+agenttrust/posture.py     AWS agent posture scanner
+agenttrust/ci_scan.py     agent config scanner + SARIF
+agenttrust/assess.py      assessment runner
 policies/agents.yaml   who may do what
 agents/                agent manifests and prompts (scanned in CI)
 assess/scenarios.jsonl labelled tool calls

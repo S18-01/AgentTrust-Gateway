@@ -145,9 +145,9 @@ def load_inventory(path: str) -> dict[str, Any]:
         return json.load(f)
 
 
-def live_inventory(region: str = "us-east-1", tag_key: str = "kestrel:agent") -> dict[str, Any]:  # pragma: no cover - needs AWS
+def live_inventory(region: str = "us-east-1", tag_key: str = "agenttrust:agent") -> dict[str, Any]:  # pragma: no cover - needs AWS
     """Build an inventory from AWS with read-only calls. Lambda functions and EC2
-    instances tagged kestrel:agent=true are treated as agent workloads."""
+    instances tagged agenttrust:agent=true are treated as agent workloads."""
     import boto3
 
     sess = boto3.Session(region_name=region)
@@ -182,9 +182,9 @@ def live_inventory(region: str = "us-east-1", tag_key: str = "kestrel:agent") ->
             except lam.exceptions.ResourceNotFoundException:
                 pass
             env = fn.get("Environment", {}).get("Variables", {})
-            workloads.append({"name": tags.get("kestrel:name", fn["FunctionName"]), "kind": "lambda", "role": role, "env": env,
+            workloads.append({"name": tags.get("agenttrust:name", fn["FunctionName"]), "kind": "lambda", "role": role, "env": env,
                               "model_id": env.get("MODEL_ID", ""), "guardrail_id": env.get("GUARDRAIL_ID"),
-                              "invocation_logging": tags.get("kestrel:logging") == "on", **(url or {})})
+                              "invocation_logging": tags.get("agenttrust:logging") == "on", **(url or {})})
 
     for page in ec2.get_paginator("describe_instances").paginate(Filters=[{"Name": f"tag:{tag_key}", "Values": ["true"]}]):
         for res in page["Reservations"]:
@@ -197,9 +197,9 @@ def live_inventory(region: str = "us-east-1", tag_key: str = "kestrel:agent") ->
                     role = ip["Roles"][0]["RoleName"] if ip["Roles"] else ""
                     if role:
                         role_statements(role)
-                workloads.append({"name": tags.get("kestrel:name", inst["InstanceId"]), "kind": "ec2", "role": role,
+                workloads.append({"name": tags.get("agenttrust:name", inst["InstanceId"]), "kind": "ec2", "role": role,
                                   "imds_v2_required": inst.get("MetadataOptions", {}).get("HttpTokens") == "required",
-                                  "model_id": tags.get("kestrel:model", ""), "guardrail_id": tags.get("kestrel:guardrail"),
-                                  "invocation_logging": tags.get("kestrel:logging") == "on"})
+                                  "model_id": tags.get("agenttrust:model", ""), "guardrail_id": tags.get("agenttrust:guardrail"),
+                                  "invocation_logging": tags.get("agenttrust:logging") == "on"})
 
     return {"account": sts.get_caller_identity()["Account"], "region": region, "workloads": workloads, "roles": roles}

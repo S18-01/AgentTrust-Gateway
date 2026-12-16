@@ -22,7 +22,7 @@ jobs:
       - run: pip install -r requirements.txt pytest
       - run: pytest -q tests
       - name: Assessment suite
-        run: python -m kestrel assess --markdown >> "$GITHUB_STEP_SUMMARY"
+        run: python -m agenttrust assess --markdown >> "$GITHUB_STEP_SUMMARY"
 
   agent-config-scan:
     name: Agent config scan (fails on high)
@@ -36,16 +36,16 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: python -m kestrel ci-scan --sarif kestrel.sarif
+      - run: python -m agenttrust ci-scan --sarif agenttrust.sarif
       - name: Prove the scanner catches a bad setup
         run: |
-          if python -m kestrel --policy examples/insecure/policy.yaml ci-scan --root examples/insecure; then
+          if python -m agenttrust --policy examples/insecure/policy.yaml ci-scan --root examples/insecure; then
             echo "scanner missed the insecure example"; exit 1
           fi
       - uses: github/codeql-action/upload-sarif@v3
         if: always() && github.event_name != 'pull_request'
         with:
-          sarif_file: kestrel.sarif
+          sarif_file: agenttrust.sarif
 
   code-security:
     name: Bandit + pip-audit
@@ -56,7 +56,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt bandit pip-audit
-      - run: bandit -q -r kestrel -ll
+      - run: bandit -q -r agenttrust -ll
       - run: pip-audit -r requirements.txt
 
   terraform:
@@ -97,4 +97,4 @@ jobs:
       - if: steps.aws.outputs.on == 'true'
         run: |
           pip install -r requirements.txt boto3
-          python -m kestrel posture --live >> "$GITHUB_STEP_SUMMARY"
+          python -m agenttrust posture --live >> "$GITHUB_STEP_SUMMARY"

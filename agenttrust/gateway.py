@@ -34,9 +34,9 @@ def _fingerprint(agent: str, tool: str, args: dict) -> str:
 
 def create_app(policy_path: str | None = None, audit_path: str | None = None, api_key: str | None = None) -> Flask:
     app = Flask(__name__)
-    policy_path = policy_path or os.environ.get("KESTREL_POLICY", "policies/agents.yaml")
-    audit_path = audit_path or os.environ.get("KESTREL_AUDIT", "kestrel-audit.jsonl")
-    api_key = api_key if api_key is not None else os.environ.get("KESTREL_API_KEY", "")
+    policy_path = policy_path or os.environ.get("AGENTTRUST_POLICY", "policies/agents.yaml")
+    audit_path = audit_path or os.environ.get("AGENTTRUST_AUDIT", "agenttrust-audit.jsonl")
+    api_key = api_key if api_key is not None else os.environ.get("AGENTTRUST_API_KEY", "")
 
     engine = PolicyEngine.from_file(policy_path)
     audit = AuditLog(audit_path)
