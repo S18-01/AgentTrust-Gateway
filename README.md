@@ -27,6 +27,8 @@ flowchart LR
   end
 ```
 
+[![AgentTrust-Gateway live demo](docs/screenshot.jpg)](https://agenttrust-gateway.vercel.app)
+
 ## What it does
 
 | Part | What it checks | Covers |
