@@ -1,0 +1,4 @@
+{"mcpServers": {
+  "files": {"command": "npx", "args": ["@modelcontextprotocol/server-filesystem@2.6.0", "/srv/helpdesk/attachments"]},
+  "zendesk": {"command": "npx", "args": ["zendesk-mcp-community@0.9.4"], "env": {"ZENDESK_TOKEN": "${ZENDESK_TOKEN}"}}
+}}

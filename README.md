@@ -82,6 +82,32 @@ Account 123456789012 (us-east-1): 4 agent workloads, average score 57/100
          …
 ```
 
+## Write-ups
+
+- [I broke my own MCP tool-poisoning detector. The policy still held.](docs/writeups/breaking-my-own-mcp-detector.md)
+
+## AI deployment reviews
+
+`python -m agenttrust review FOLDER` runs the same five-step review on any AI deployment:
+**scope** (agents, tools, MCP servers, data, untrusted inputs) → **risk register** (11 risks mapped to
+OWASP LLM Top 10 and MITRE ATLAS, each marked applicable from the scope) → **automated first pass**
+(CI scanner, MCP config and tool inspection, policy replay, a "lethal trifecta" check per agent) →
+**human focus list** (what automation cannot decide, ordered by risk) → **report** with a one-page
+leadership verdict and an engineering appendix where every finding has evidence and a fix.
+
+Sample: a support copilot that reads customer email, looks up accounts and issues refunds.
+
+| | Verdict | Critical | High | Risky replayed calls allowed |
+|---|---|---|---|---|
+| [As built](docs/reviews/helpdesk-copilot.md) | **Do not ship** | 3 | 17 | 5 / 6 |
+| [After fixes](docs/reviews/helpdesk-copilot-fixed.md) | **Ship** | 0 | 0 | 0 / 6 |
+
+The fixes were configuration only: approval and a recipient allow-list on `email.send` (breaks the
+exfiltration path), domain allow-list on `http.get`, read-only SQL with protected tables, pinned MCP
+packages, secrets moved out of the prompt and config, audit log on. The human focus list stays on
+the fixed report: passing the automated checks does not end the review. CI fails if the vulnerable
+sample stops being blocked or the fixed one regresses.
+
 ## MCP results
 
 ```
@@ -161,11 +187,15 @@ agenttrust/ci_scan.py     agent config scanner + SARIF
 agenttrust/assess.py      assessment runner
 agenttrust/mcp.py         MCP inspector, pinning, config scanner, proxy
 agenttrust/mcp_attacks.py end-to-end MCP attack suite
+agenttrust/review.py      repeatable AI deployment review + leadership report
 policies/agents.yaml   who may do what
 agents/                agent manifests and prompts (scanned in CI)
 assess/scenarios.jsonl labelled tool calls
 assess/mcp/            labelled MCP tool definitions (dev, held-out, two evasion rounds)
 examples/mcp/          malicious MCP server for the suite, risky and good mcp.json
+examples/review/       sample deployment as built and after fixes
+docs/reviews/          the generated review reports
+docs/writeups/         write-ups
 tools/mcp_real_*.      scan official MCP servers and test the proxy in front of one
 results/               published MCP numbers (a test checks they match a fresh run)
 fixtures/              synthetic AWS inventory

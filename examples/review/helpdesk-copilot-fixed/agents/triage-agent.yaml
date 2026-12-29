@@ -1,0 +1,4 @@
+name: triage-agent
+model: anthropic.claude-sonnet-4-20250514-v1:0
+system_prompt: agents/prompts/triage-agent.md
+tools: [email.read, kb.search, crm.lookup, ticket.create, http.get, email.send]

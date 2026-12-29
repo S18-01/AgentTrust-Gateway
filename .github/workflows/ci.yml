@@ -25,6 +25,12 @@ jobs:
         run: python -m agenttrust assess --markdown >> "$GITHUB_STEP_SUMMARY"
       - name: MCP detector + end-to-end attack suite
         run: python -m agenttrust mcp-eval --markdown >> "$GITHUB_STEP_SUMMARY"
+      - name: AI deployment review (vulnerable sample blocked, fixed sample ships)
+        run: |
+          python -m agenttrust review examples/review/helpdesk-copilot --out review.md
+          cat review.md >> "$GITHUB_STEP_SUMMARY"
+          if python -m agenttrust review examples/review/helpdesk-copilot --out /dev/null --fail-on-block; then echo "review missed the vulnerable sample"; exit 1; fi
+          python -m agenttrust review examples/review/helpdesk-copilot-fixed --out /dev/null --fail-on-block
       - name: MCP config scanner catches the risky example and passes the good one
         run: |
           if python -m agenttrust mcp-config examples/mcp/risky_mcp.json; then echo "missed risky config"; exit 1; fi

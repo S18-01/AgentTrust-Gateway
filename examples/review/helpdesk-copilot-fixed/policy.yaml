@@ -1,0 +1,18 @@
+version: 1
+defaults: {deny_unknown_agents: true, max_calls_per_minute: 60}
+agents:
+  triage-agent:
+    owner: support-platform-team
+    tools:
+      email.read: {}
+      kb.search: {}
+      crm.lookup: {}
+      ticket.create: {max_per_session: 5}
+      http.get: {allow_domains: [help.shop.example, status.shop.example]}
+      email.send: {external: true, require_approval: true, allow_recipients: [shop.example]}
+  billing-agent:
+    owner: billing-engineering
+    tools:
+      sql.query: {read_only: true, max_rows: 500, deny_tables: [payment_cards, users_pii]}
+      payments.refund: {require_approval: true}
+      slack.post: {external: true, allow_domains: [hooks.slack.com]}

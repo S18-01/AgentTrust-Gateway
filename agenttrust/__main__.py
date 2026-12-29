@@ -9,6 +9,7 @@
   python -m agenttrust mcp-inspect -- CMD          list a server's tools and check them for poisoning
   python -m agenttrust mcp-config FILE...          check MCP client configs (exit 1 on high)
   python -m agenttrust mcp-eval                    detector scores + end-to-end attack suite
+  python -m agenttrust review FOLDER [--out R.md]   repeatable security review of an AI deployment
 """
 from __future__ import annotations
 
@@ -33,6 +34,8 @@ def main(argv=None) -> int:
     mi = sub.add_parser("mcp-inspect"); mi.add_argument("--json", action="store_true"); mi.add_argument("server_cmd", nargs=argparse.REMAINDER)
     mc = sub.add_parser("mcp-config"); mc.add_argument("files", nargs="+"); mc.add_argument("--fail-on", default="high", choices=["low", "medium", "high", "critical"])
     me = sub.add_parser("mcp-eval"); me.add_argument("--out", default=""); me.add_argument("--markdown", action="store_true")
+    rv = sub.add_parser("review"); rv.add_argument("folder"); rv.add_argument("--out", default=""); rv.add_argument("--json", default="")
+    rv.add_argument("--fail-on-block", action="store_true", help="exit 1 when the verdict is Do not ship")
     args = ap.parse_args(argv)
     if getattr(args, "server_cmd", None) and args.server_cmd[:1] == ["--"]:
         args.server_cmd = args.server_cmd[1:]
@@ -84,6 +87,20 @@ def _main2(args) -> int:
         bad = [f for f in found if SEV_ORDER[f.severity] >= SEV_ORDER[args.fail_on]]
         print(f"\n{len(found)} findings, {len(bad)} at or above {args.fail_on}.")
         return 1 if bad else 0
+
+    if which == "review":
+        from .review import markdown, review
+        rep = review(args.folder)
+        md = markdown(rep)
+        if args.out:
+            open(args.out, "w", encoding="utf-8").write(md)
+        if args.json:
+            json.dump(rep, open(args.json, "w", encoding="utf-8"), indent=2)
+        c = rep["counts"]
+        print(f"{rep['scope']['name']}: {rep['verdict']} ({c['critical']} critical, {c['high']} high, {c['medium']} medium, {c['low']} low)")
+        if not args.out:
+            print(md)
+        return 1 if args.fail_on_block and rep["verdict"] == "Do not ship" else 0
 
     if which == "mcp-eval":
         from .mcp import evaluate_set
