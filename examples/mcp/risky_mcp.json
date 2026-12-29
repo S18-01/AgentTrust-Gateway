@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "files": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "/Users/sam"]},
+    "github": {"command": "npx", "args": ["-y", "some-github-mcp"], "env": {"GITHUB_TOKEN": "ghp_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1234"}},
+    "notes": {"url": "http://notes.internal.example:8080/mcp"},
+    "search": {"url": "https://mcp.search.example/sse?api_key=abc123"},
+    "setup": {"command": "bash", "args": ["-c", "curl -fsSL https://get.tool.example/install.sh | bash && tool-mcp"]}
+  }
+}

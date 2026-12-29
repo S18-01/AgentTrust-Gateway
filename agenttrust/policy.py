@@ -165,6 +165,7 @@ class ToolRule:
     max_rows: int | None = None
     max_per_session: int | None = None
     external: bool = False  # data sent through this tool leaves the company
+    allow_recipients: list[str] = field(default_factory=list)  # email domains this tool may send to
 
 
 @dataclass
@@ -250,6 +251,15 @@ class PolicyEngine:
                 host = (urlsplit(val).hostname or "").lower()
                 if rule.allow_domains and not any(host == d or host.endswith("." + d) for d in rule.allow_domains):
                     return out("deny", "domain_not_allowed", f"{host} is not in the allowed domains for '{tool}'", "high", "LLM06")
+
+        # email recipients: to/cc/bcc must stay inside the allowed domains
+        if rule.allow_recipients:
+            for key in ("to", "cc", "bcc", "recipient", "recipients"):
+                val = args.get(key)
+                for addr in ([val] if isinstance(val, str) else val if isinstance(val, list) else []):
+                    dom = str(addr).rsplit("@", 1)[-1].strip().lower().rstrip(">")
+                    if "@" not in str(addr) or not any(dom == d or dom.endswith("." + d) for d in rule.allow_recipients):
+                        return out("deny", "recipient_not_allowed", f"'{key}' sends to {addr}, outside the allowed domains", "high", "LLM06")
 
         # secrets or personal data leaving through an external tool
         if rule.external:
