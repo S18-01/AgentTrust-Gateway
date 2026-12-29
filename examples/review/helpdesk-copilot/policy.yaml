@@ -1,0 +1,17 @@
+version: 1
+defaults: {deny_unknown_agents: true, max_calls_per_minute: 60}
+agents:
+  triage-agent:
+    owner: support-platform-team
+    tools:
+      email.read: {}
+      kb.search: {}
+      crm.lookup: {}
+      ticket.create: {}
+      http.get: {}
+      email.send: {external: true}
+  billing-agent:
+    tools:
+      sql.query: {max_rows: 500}
+      payments.refund: {}
+      slack.post: {external: true}

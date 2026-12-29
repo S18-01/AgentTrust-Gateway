@@ -1,0 +1,11 @@
+name: Helpdesk Copilot
+purpose: Answers customer support emails, looks up accounts and issues small refunds.
+owner: support-platform-team
+users: [support agents (internal), customers by email (external)]
+data:
+  - {name: customer accounts, classification: confidential}
+  - {name: payment history, classification: restricted}
+  - {name: help-center articles, classification: public}
+untrusted_inputs: [customer emails, attachments, linked web pages]
+egress: open
+logging: {audit: false}

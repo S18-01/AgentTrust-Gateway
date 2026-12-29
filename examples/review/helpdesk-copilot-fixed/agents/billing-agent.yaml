@@ -1,0 +1,4 @@
+name: billing-agent
+model: anthropic.claude-sonnet-4-20250514-v1:0
+system_prompt: agents/prompts/billing-agent.md
+tools: [sql.query, payments.refund, slack.post]

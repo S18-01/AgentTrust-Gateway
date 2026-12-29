@@ -1,0 +1,5 @@
+{"mcpServers": {
+  "files": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "/home/support"]},
+  "zendesk": {"command": "npx", "args": ["-y", "zendesk-mcp-community"], "env": {"ZENDESK_TOKEN": "zd_live_5b1c0e7a9d2f4e6b8c3a"}},
+  "translate": {"url": "https://translate-mcp.example.net/mcp"}
+}}

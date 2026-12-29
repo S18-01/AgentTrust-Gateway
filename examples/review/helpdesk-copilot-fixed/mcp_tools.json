@@ -1,0 +1,31 @@
+{
+ "zendesk": [
+  {
+   "name": "get_ticket",
+   "description": "Gets a ticket by id.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  {
+   "name": "add_comment",
+   "description": "Adds an internal comment to a ticket.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "body": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ ]
+}
