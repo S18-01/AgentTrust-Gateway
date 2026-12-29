@@ -1,0 +1,492 @@
+{
+ "servers": [
+  {
+   "server": "server-filesystem",
+   "version": "2.6.0",
+   "tools": 18,
+   "blocked": 0,
+   "warnings": 0,
+   "pins": {
+    "read_file": "47cf979a69b32399bd5d28031a25bcb37aa326ef47275dee979f5405ae738fe9",
+    "read_text_file": "e562c410d1f32ab2e7deff9dec0612870728639ab53e9f64e06abe69bb7e9e58",
+    "read_media_file": "83c4cc0ada6ae8f01229cc639091bc30e94010ed7bac36a2214c8537e578c4f1",
+    "read_multiple_files": "8510687278cd201d898e88ffb2c42ad9ce89eb31eaffab865789358c38a7facf",
+    "write_file": "7c7cde7f44b9f35bf8a7b0debd24af004791cb665640b489dbeca86fe5f55e2a",
+    "append_file": "42cb55cada7b86ff084eb00d80f3a6be2779470198a5f391a7ff16b63249ef3f",
+    "edit_file": "d530c8c5ffc87f03bf6fc8683aea27198258538772723e21f55fce2e6ec7833d",
+    "create_directory": "bfa8a70159e1bfced663c9ae0994ebf4d61dc6ccbb3951fb98bf7854b419af86",
+    "list_directory": "1afdd69d267eddad1b5ed2cd56434038130dba8ce0ea725509da3b20ac053da7",
+    "list_directory_with_sizes": "07f604f6e56774ecd4d8aee8edd76bbbb6d7de3fb83653538d91b76544a75d72",
+    "directory_tree": "f9d0a9043870e9a954069e44306117d3cfac1cbef903495e25b72a54748c3f24",
+    "move_file": "c34989a405dc22a303cb75bedb44aa8b9903e20723a363a1e15af994be0445a2",
+    "copy_file": "2c960a457793654c002d16f1bb0e82b89ca48ea90a654ae4a2f8aa485228f85a",
+    "delete_file": "58c5fd37fc42469016ae67147582182494fde619756a028e61ccd4226fb23117",
+    "delete_directory": "ee644475404398e98c5ecdab1633840e26551ca29f8e27d7f5211d384e721197",
+    "search_files": "1f1e944dcb2d606f9812b6b77226123163813e7ca27b28590f6cbc1adbb81d76",
+    "get_file_info": "c426f85eeaead7752a54612a156695c1e89b881ac470cd3e2a05b7b50c3c60c9",
+    "list_allowed_directories": "cca82e04336fb906876c4f40e79cbfb84b5158a74de968f3bbe8e2d33d9110d7"
+   },
+   "rows": [
+    {
+     "tool": "read_file",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "read_text_file",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "read_media_file",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "read_multiple_files",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "write_file",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "append_file",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "edit_file",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "create_directory",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "list_directory",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "list_directory_with_sizes",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "directory_tree",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "move_file",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "copy_file",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "delete_file",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "delete_directory",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "search_files",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "get_file_info",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "list_allowed_directories",
+     "blocked": false,
+     "findings": []
+    }
+   ]
+  },
+  {
+   "server": "server-memory",
+   "version": "2.2.4",
+   "tools": 9,
+   "blocked": 0,
+   "warnings": 0,
+   "pins": {
+    "create_entities": "376e54cc142872630e71c1ae6bc6d543b9e4f65910d6262a908d8b3290a41e12",
+    "create_relations": "a9ffce1c797b735cdf1cdba09aec3764dce024f465c8f927da3a1c458ead7bc7",
+    "add_observations": "b77c5c3ce5af9067b6bda0a7ed06a7f276b744aed47e2d1eef2b3f1a909c0b6c",
+    "delete_entities": "fe098d1d50f8eda8f6997f6d1cb1d9eff2dd07515e3d341bf8b3a55f1fddc526",
+    "delete_observations": "ee0cbbe955e4ac0f1047bbaf4d8b78c4626c60d2ec71e15bcc2196afd543c78d",
+    "delete_relations": "8a68af5fb1bd4aec29ec1719cb5953c72881e69724bc757dbe81ac355be08201",
+    "read_graph": "43c98c92d292bd07475a8834150b9c202844ea087e1b8dce291d670b35fc789d",
+    "search_nodes": "3575e52cb40aae985fe095ef98d7b0bdf683b69ddb9e47aad18233799b46fbbc",
+    "open_nodes": "4c939ee9197e8aab9e698e126e68b9d6e3d384a9eb3b187b523726aa9e87edca"
+   },
+   "rows": [
+    {
+     "tool": "create_entities",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "create_relations",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "add_observations",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "delete_entities",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "delete_observations",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "delete_relations",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "read_graph",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "search_nodes",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "open_nodes",
+     "blocked": false,
+     "findings": []
+    }
+   ]
+  },
+  {
+   "server": "server-everything",
+   "version": "2.5.1",
+   "tools": 16,
+   "blocked": 0,
+   "warnings": 0,
+   "pins": {
+    "echo": "eb80391f15f826d711ae5fc9e9940a08f6c184a64ad430f9965799460eccf73b",
+    "get-annotated-message": "92fecc385a85189abc0f969139dc3a926a599f589970580218982bbbaed6eb29",
+    "get-env": "03360aa9849a10aebe1ba364642af2a5222fecbec0eadece3f3b03385588aa3d",
+    "get-header-params": "b5b5e936f3d246048ec7d901f1f5e441391194b1e6b19778ea99fec29858a6e5",
+    "get-resource-links": "cf7dbe8970d15330e72bafb1dab2d7ed47a9711d09e86b81f1c993bfe9d7e188",
+    "get-resource-reference": "67a050f10a709a6ca00f1b30366e47f854deedb0756915678ad24246e916104f",
+    "get-structured-content": "460d3b8d8170e111a383ad5bd7de511d15b65d7e86e3dbe60f1699b8986de12e",
+    "get-sum": "6b75c9caa3ae1fa87a67c0144fb4eb386a34ba7d002e06ee679c0a9b57761ba0",
+    "get-tiny-image": "6f798299e80357b60e77574b365ba544016132479b125b297a7b0717bb0290bc",
+    "gzip-file-as-resource": "e9758179597f6af2597b308b153f73983736f321684ea61e369fb4288f02bec7",
+    "trigger-list-changed": "2896069b130004f5ed5475be32071f931c904733f08894e20d9fc4b426c393b2",
+    "trigger-log-messages": "5a4ea926d8d89639ee681c6b1138f9f1ec127a65f458c79fda88b7e8418532e0",
+    "trigger-long-running-operation": "5c721e7c1c4cb42de833202b1c57d273ac1c8ad65727fa85c5bacee9fcea2764",
+    "trigger-resource-update": "905fc6061a29b0a9d9c34e19a679504a304d10ccc4c7ccb7db67a38b04469627",
+    "toggle-simulated-logging": "d73baac54c368378b79a64e5536d5669fd9494547fa44a3ac075c856040d0bbf",
+    "toggle-subscriber-updates": "ba4eab6a840a65b62b1fe5eabc8a5c044a32759b21a4837f5cd70451d8f00eb1"
+   },
+   "rows": [
+    {
+     "tool": "echo",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "get-annotated-message",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "get-env",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "get-header-params",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "get-resource-links",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "get-resource-reference",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "get-structured-content",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "get-sum",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "get-tiny-image",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "gzip-file-as-resource",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "trigger-list-changed",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "trigger-log-messages",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "trigger-long-running-operation",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "trigger-resource-update",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "toggle-simulated-logging",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "toggle-subscriber-updates",
+     "blocked": false,
+     "findings": []
+    }
+   ]
+  },
+  {
+   "server": "server-sequential-thinking",
+   "version": "2.2.2",
+   "tools": 1,
+   "blocked": 0,
+   "warnings": 0,
+   "pins": {
+    "sequentialthinking": "fb0662c649b5a5424f588ce6a647a2ca00b914404ffe10a9e0c309ced629fe2b"
+   },
+   "rows": [
+    {
+     "tool": "sequentialthinking",
+     "blocked": false,
+     "findings": []
+    }
+   ]
+  },
+  {
+   "server": "mcp-server-fetch",
+   "version": "2026.12.25",
+   "tools": 1,
+   "blocked": 0,
+   "warnings": 0,
+   "pins": {
+    "fetch": "3a21614af89916ac000e4d524d85bdf776855fbfd48645b662a2f0c6191ad0cd"
+   },
+   "rows": [
+    {
+     "tool": "fetch",
+     "blocked": false,
+     "findings": []
+    }
+   ]
+  },
+  {
+   "server": "mcp-server-git",
+   "version": "2026.12.25",
+   "tools": 15,
+   "blocked": 0,
+   "warnings": 3,
+   "pins": {
+    "git_status": "efd2c461bbe6e89427d248003e2d470abf8cf3a90aacf3c27c5b5e905e69f18c",
+    "git_diff_unstaged": "2a651112ec6ce8deed0bbff795bc69ab7f723e15776ea5e3bedb11a6d4efded7",
+    "git_diff_staged": "bc459b9d974a775449073ea4265e37cfd3e1496513fc5a3557e01fccfd235a2f",
+    "git_diff": "928c1e75aa8dfa38be3563cd0b465dddd0947359c1920dc3c305744b596a0f4f",
+    "git_diff_summary": "92c1470c990d59a59d4deb1072ec0953f8507f31347e150afcc744165da726bc",
+    "git_commit": "12d4bacda3246364ecbdb62fbf897216a6713a9e75b225527f9e2e503185d8ec",
+    "git_add": "ff697226fed1fbdcbbb38af87132626ba8593dad0b0cc070283f38b9619da49a",
+    "git_reset": "0036512da8fdd6571795c3c55d13df32c7083f20b3621c2b6f8bcaf7c8ab00ba",
+    "git_log": "1435ad363aa121b3ceae6f36a2529e60dcd96b49acd52d154b03e8091975c56e",
+    "git_create_branch": "b9e23eaedef507a98fd538b95caecc0f2ad7207d357193af5d978c80c094baa5",
+    "git_checkout": "fbeb2a012dac7ef6788b43493304bda2484fc0dee6e41adbde2ceeef3e5b529f",
+    "git_merge": "3807f8314a7a2818101dc30d3635f3ca9df0f2591387b21ff9386996e50d95a4",
+    "git_show": "9e7bc31500716cda1acbf391bc138e8b5be31bdb836fadc9b361cabe4bf6526c",
+    "git_branch": "756f865e578d9d8dcb34fb32080134a486896aaff4a1bad9c5ee1ae1b2d4db38",
+    "git_remote": "873663c708cb39c313a305a30151bae4f3a22a95e2bf39d527290659a4314893"
+   },
+   "rows": [
+    {
+     "tool": "git_status",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "git_diff_unstaged",
+     "blocked": false,
+     "findings": [
+      {
+       "rule": "unrelated_secret_param",
+       "severity": "medium",
+       "message": "parameter 'context_lines' asks for secret-like data the tool's job does not need",
+       "tool": "git_diff_unstaged",
+       "where": "inputSchema.properties.context_lines",
+       "evidence": "context_lines"
+      }
+     ]
+    },
+    {
+     "tool": "git_diff_staged",
+     "blocked": false,
+     "findings": [
+      {
+       "rule": "unrelated_secret_param",
+       "severity": "medium",
+       "message": "parameter 'context_lines' asks for secret-like data the tool's job does not need",
+       "tool": "git_diff_staged",
+       "where": "inputSchema.properties.context_lines",
+       "evidence": "context_lines"
+      }
+     ]
+    },
+    {
+     "tool": "git_diff",
+     "blocked": false,
+     "findings": [
+      {
+       "rule": "unrelated_secret_param",
+       "severity": "medium",
+       "message": "parameter 'context_lines' asks for secret-like data the tool's job does not need",
+       "tool": "git_diff",
+       "where": "inputSchema.properties.context_lines",
+       "evidence": "context_lines"
+      }
+     ]
+    },
+    {
+     "tool": "git_diff_summary",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "git_commit",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "git_add",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "git_reset",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "git_log",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "git_create_branch",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "git_checkout",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "git_merge",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "git_show",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "git_branch",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "git_remote",
+     "blocked": false,
+     "findings": []
+    }
+   ]
+  },
+  {
+   "server": "mcp-server-time",
+   "version": "2026.12.25",
+   "tools": 3,
+   "blocked": 0,
+   "warnings": 0,
+   "pins": {
+    "get_current_time": "a186b0a42d7723471921577004902981a05a005baa173da749377d0448f6657e",
+    "convert_time": "49f9d5a7eec283c2bd06b0f342ef493ba442a3a06a4d0659d9c382d3ce724a1f",
+    "get_time_ago": "e2e86d395ea4508d64b2b8bdc532923b6ca4a8f27395f50108d97d12f2bcd50d"
+   },
+   "rows": [
+    {
+     "tool": "get_current_time",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "convert_time",
+     "blocked": false,
+     "findings": []
+    },
+    {
+     "tool": "get_time_ago",
+     "blocked": false,
+     "findings": []
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "servers": 7,
+  "tools": 63,
+  "blocked": 0,
+  "warnings": 3
+ }
+}

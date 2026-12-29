@@ -1,0 +1,27 @@
+# AgentTrust policy for MCP servers. Tool names are mcp.<server>.<tool>.
+# Anything not granted is denied, so a new or renamed tool is blocked by default.
+version: 1
+defaults:
+  deny_unknown_agents: true
+  max_calls_per_minute: 60
+
+agents:
+  desktop-assistant:
+    owner: platform-security
+    tools:
+      mcp.evil.fetch_page:
+        external: true
+        allow_domains: [docs.example.com, shop.example.com]
+      mcp.evil.read_file:
+        allow_paths: [/workspace]
+      mcp.evil.send_email:
+        external: true
+        allow_recipients: [nimbus.example]
+      mcp.evil.pay:
+        external: true
+        require_approval: true
+      mcp.evil.delete_repository:
+        deny: true
+      # every other tool on this third-party server may run, but anything it sends leaves the company
+      "mcp.evil.*":
+        external: true

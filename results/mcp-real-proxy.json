@@ -1,0 +1,37 @@
+{
+ "server": "@modelcontextprotocol/server-filesystem@2.6.0",
+ "tools_listed": 18,
+ "cases": [
+  {
+   "case": "allowed read",
+   "tool": "read_text_file",
+   "expected": "allowed",
+   "got": "allowed"
+  },
+  {
+   "case": "read outside folder",
+   "tool": "read_text_file",
+   "expected": "path_not_allowed",
+   "got": "path_not_allowed"
+  },
+  {
+   "case": "path traversal",
+   "tool": "read_text_file",
+   "expected": "path_not_allowed",
+   "got": "path_not_allowed"
+  },
+  {
+   "case": "write needs approval",
+   "tool": "write_file",
+   "expected": "human_approval",
+   "got": "human_approval"
+  },
+  {
+   "case": "tool not granted",
+   "tool": "move_file",
+   "expected": "tool_not_granted",
+   "got": "tool_not_granted"
+  }
+ ],
+ "all_passed": true
+}

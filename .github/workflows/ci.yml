@@ -23,6 +23,12 @@ jobs:
       - run: pytest -q tests
       - name: Assessment suite
         run: python -m agenttrust assess --markdown >> "$GITHUB_STEP_SUMMARY"
+      - name: MCP detector + end-to-end attack suite
+        run: python -m agenttrust mcp-eval --markdown >> "$GITHUB_STEP_SUMMARY"
+      - name: MCP config scanner catches the risky example and passes the good one
+        run: |
+          if python -m agenttrust mcp-config examples/mcp/risky_mcp.json; then echo "missed risky config"; exit 1; fi
+          python -m agenttrust mcp-config examples/mcp/good_mcp.json
 
   agent-config-scan:
     name: Agent config scan (fails on high)
@@ -46,6 +52,34 @@ jobs:
         if: always() && github.event_name != 'pull_request'
         with:
           sarif_file: agenttrust.sarif
+
+  mcp-real-servers:
+    name: Official MCP servers (scan + proxy)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: pip install -r requirements.txt
+      - run: ./tools/mcp_real_scan.sh
+      - name: Results
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          s = json.load(open("results/mcp-real-servers.json"))
+          print("| Server | Version | Tools | Blocked | Warnings |\n|---|---|---|---|---|")
+          for x in s["servers"]:
+              print(f"| {x['server']} | {x['version']} | {x['tools']} | {x['blocked']} | {x['warnings']} |")
+          p = json.load(open("results/mcp-real-proxy.json"))
+          print("\n| Proxy case | Expected | Got |\n|---|---|---|")
+          for c in p["cases"]:
+              print(f"| {c['case']} | {c['expected']} | {c['got']} |")
+          PY
 
   code-security:
     name: Bandit + pip-audit

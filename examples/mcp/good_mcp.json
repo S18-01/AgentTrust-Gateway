@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "files": {"command": "npx", "args": ["@modelcontextprotocol/server-filesystem@2026.1.14", "/Users/sam/projects/app"]},
+    "github": {"command": "npx", "args": ["github-mcp@1.4.2"], "env": {"GITHUB_TOKEN": "${GITHUB_TOKEN}"}},
+    "time": {"command": "uvx", "args": ["mcp-server-time==2025.9.25"]}
+  }
+}

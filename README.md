@@ -37,6 +37,7 @@ flowchart LR
 | **Audit log** (`agenttrust/audit.py`) | Every decision is written to a hash-chained JSONL log. Editing, deleting or reordering any past record is detected by `verify`. Arguments are stored redacted, plus a hash, so the log cannot leak what it blocked. | Detection, forensics |
 | **Posture scanner** (`agenttrust/posture.py`) | Finds agent workloads in AWS (Lambda and EC2 tagged `agenttrust:agent=true`) and scores each 0–100: admin or self-escalating IAM roles, public endpoints with no sign-in, IMDSv1, secrets in environment variables, missing guardrails, logging off, unpinned models, agents not governed by AgentTrust. | Cloud security, IAM |
 | **CI scanner** (`agenttrust/ci_scan.py`) | Reads agent manifests, prompts and the policy on every pull request. Fails the build on wildcard tool grants, secrets in prompts, destructive tools without approval, web tools with no domain allowlist, writable database tools, and agents with no owner. Outputs SARIF. | AppSec, DevSecOps |
+| **MCP security** (`agenttrust/mcp.py`) | A stdio proxy for MCP servers that hides poisoned or changed tools (tool poisoning, hidden Unicode and encoded text, shadowing, rug pulls), runs every `tools/call` through the same policy, and withholds tool results that talk to the model. Plus a config scanner for `mcp.json` files. Details and honest limits: [docs/MCP_SECURITY.md](docs/MCP_SECURITY.md). | OWASP LLM01, LLM02, LLM06 · ATLAS AML.T0051, AML.T0053 |
 | **Assessment suite** (`assess/`) | 50 labelled tool calls: normal work, and what a hijacked agent would try. Replays them through the policy and reports what was stopped and what was wrongly blocked. | Adversarial testing |
 
 ## Results
@@ -80,6 +81,26 @@ Account 123456789012 (us-east-1): 4 agent workloads, average score 57/100
          [HIGH    ] K-SEC-001 Secret stored in an environment variable
          …
 ```
+
+## MCP results
+
+```
+$ python -m agenttrust mcp-eval --markdown
+```
+
+| Measure | Result |
+|---|---|
+| End-to-end attacks on a malicious MCP server that reach it directly | 9/9 |
+| …that reach it through the AgentTrust proxy | **0/9** |
+| Normal calls through the proxy | 10/10 worked |
+| Official MCP reference servers scanned (7 servers, 63 tools) | 0 blocked, 3 warnings |
+| Poisoned descriptions caught, held-out set (first, blind run) | 12/12, 0/12 false alarms |
+| Poisoned descriptions caught, blind round of attacks written to evade the detector | **2/8**, 1/4 false alarms |
+
+The last row is the important one: keyword detection does not survive an
+adaptive attacker. Two attacks in the suite (A2, A9) get past the detector
+and are still stopped, by the path, egress and recipient checks on what the
+call does. Detection is the first filter; the policy is the control.
 
 ## Try it
 
@@ -138,9 +159,15 @@ agenttrust/audit.py       hash-chained audit log
 agenttrust/posture.py     AWS agent posture scanner
 agenttrust/ci_scan.py     agent config scanner + SARIF
 agenttrust/assess.py      assessment runner
+agenttrust/mcp.py         MCP inspector, pinning, config scanner, proxy
+agenttrust/mcp_attacks.py end-to-end MCP attack suite
 policies/agents.yaml   who may do what
 agents/                agent manifests and prompts (scanned in CI)
 assess/scenarios.jsonl labelled tool calls
+assess/mcp/            labelled MCP tool definitions (dev, held-out, two evasion rounds)
+examples/mcp/          malicious MCP server for the suite, risky and good mcp.json
+tools/mcp_real_*.      scan official MCP servers and test the proxy in front of one
+results/               published MCP numbers (a test checks they match a fresh run)
 fixtures/              synthetic AWS inventory
 examples/              demo agent and a deliberately insecure setup
 terraform/             read-only scanner role via GitHub OIDC
